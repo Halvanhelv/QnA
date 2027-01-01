@@ -1,4 +1,4 @@
-# PostgreSQL. Copy to config/database.yml and adjust credentials if needed.
+# PostgreSQL. Set DATABASE_URL to use other local credentials; production reads its password from ENV.
 default: &default
   adapter: postgresql
   encoding: unicode

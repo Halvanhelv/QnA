@@ -14,7 +14,7 @@ WebSockets, rich text, tags, voting, rewards, full text search and a JSON API.
 - **Comments** on questions and answers.
 - **Subscriptions**: the author is subscribed automatically; subscribers get an email for every new answer.
 - **Daily digest**: an email with the questions of the last day, sent every day at 9am.
-- **Search**: PostgreSQL full text search (`pg_search`) over questions, answers, comments and users, or across everything.
+- **Search**: PostgreSQL full text search (`SearchDocument`) over questions, answers, comments and users, or across everything.
 - **Live updates**: new questions, answers and comments appear for everyone without a reload (Turbo Streams over Solid Cable).
 - **Auth**: Devise with email confirmation, plus GitHub and Telegram sign-in (OmniAuth). If a provider does not return an email, the app asks for it.
 - **Authorization**: CanCanCan, see [Roles](#roles).
@@ -28,14 +28,14 @@ WebSockets, rich text, tags, voting, rewards, full text search and a JSON API.
 |---|---|
 | Runtime | Ruby 4.0 (see `.ruby-version`), Rails 8.1 |
 | Database | PostgreSQL |
-| Frontend | Hotwire (Turbo Drive, Frames, Streams, Stimulus), importmap, Propshaft, Slim templates |
+| Frontend | Hotwire (Turbo Drive, Frames, Streams, Stimulus), importmap, Propshaft, ERB templates |
 | Styling | Tailwind CSS 4 via `tailwindcss-rails`; design tokens live in `app/assets/tailwind/application.css` |
 | Rich text | Lexxy (Action Text) |
 | Select boxes | Choices.js, wired through a Stimulus controller |
 | Background jobs, cache, cable | Solid Queue, Solid Cache, Solid Cable (all backed by PostgreSQL) |
 | Auth | Devise, OmniAuth (`omniauth-github`, `omniauth-telegram`), Doorkeeper |
 | Authorization | CanCanCan |
-| Search | `pg_search` |
+| Search | PostgreSQL full text search |
 | API serialization | Active Model Serializers |
 | Pagination | `will_paginate` |
 | Files | Active Storage (local disk by default, Google Cloud Storage available) |
@@ -47,7 +47,6 @@ WebSockets, rich text, tags, voting, rewards, full text search and a JSON API.
 Requirements: Ruby from `.ruby-version`, PostgreSQL, libvips (image variants).
 
 ```bash
-cp config/database.yml.sample config/database.yml
 bin/rails db:setup
 bin/dev            # Rails server (port 3000) and the Tailwind watcher
 ```

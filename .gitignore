@@ -24,8 +24,7 @@
 # Ignore master key for decrypting credentials and more.
 /config/master.key
 
-# Local database config and secrets
-/config/database.yml
+# Local secrets
 config/secrets/*
 !/config/secrets/.keep
 .env*
