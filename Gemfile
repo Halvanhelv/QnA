@@ -6,8 +6,6 @@ gem 'rails', '~> 8.1.3'
 
 # Core
 gem 'bootsnap', require: false
-# json 3.x breaks ActiveSupport::JSON.decode on Rails 8.1
-gem 'json', '~> 2.10'
 gem 'pg', '~> 1.5'
 gem 'puma', '>= 6.0'
 gem 'tzinfo-data', platforms: %i[windows jruby]
@@ -30,11 +28,12 @@ gem 'kamal', require: false
 gem 'thruster', require: false
 
 # Views
-gem 'lexxy', '~> 0.9'
+gem 'lexxy', '~> 1.0'
 gem 'will_paginate'
 
 # Active Storage variants
-gem 'image_processing', '~> 1.2'
+gem 'image_processing', '~> 2.3'
+gem 'ruby-vips'
 
 # Auth
 gem 'cancancan'
