@@ -25,6 +25,11 @@ module ApplicationHelper
             'aria-hidden': true)
   end
 
+  # Links saved before the scheme was validated may still hold javascript: urls.
+  def http_url(url)
+    url.match?(%r{\Ahttps?://}i) ? url : '#'
+  end
+
   # Initial in a tinted circle, tone picked by user id so a person keeps their colour.
   def avatar(user, size: 'size-7 text-xs')
     tone = user.id % AVATAR_TONES
