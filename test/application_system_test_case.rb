@@ -2,6 +2,18 @@
 
 require 'test_helper'
 
+# Capybara 3.40 clears storage for the origin "*", which Chrome 158+ rejects.
+# Remove once teamcapybara/capybara#2867 is released.
+module ClearStorageOfAppOrigin
+  private
+
+  def execute_cdp(cmd, params = {})
+    params = params.merge(origin: session.server.base_url) if params[:origin] == '*'
+    super
+  end
+end
+Capybara::Selenium::Driver::ChromeDriver.prepend ClearStorageOfAppOrigin
+
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   include Devise::Test::IntegrationHelpers
 

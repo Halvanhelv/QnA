@@ -4,7 +4,7 @@ class Link < ApplicationRecord
   belongs_to :linkable, polymorphic: true
 
   validates :name, :url, presence: true
-  validates_format_of :url, with: URI::DEFAULT_PARSER.make_regexp
+  validate :url_must_be_http, if: :url?
 
   def gist?
     URI.parse(url).host.include?('gist')
@@ -23,5 +23,15 @@ class Link < ApplicationRecord
     end
   rescue Octokit::Error, Faraday::Error
     {}
+  end
+
+  private
+
+  # Rendered as an href, so schemes like javascript: must never be saved.
+  def url_must_be_http
+    uri = URI.parse(url)
+    errors.add(:url, :invalid) unless uri.is_a?(URI::HTTP) && uri.host.present?
+  rescue URI::InvalidURIError
+    errors.add(:url, :invalid)
   end
 end
