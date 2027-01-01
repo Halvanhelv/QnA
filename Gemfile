@@ -33,7 +33,7 @@ gem 'will_paginate'
 
 # Active Storage variants
 gem 'image_processing', '~> 2.3'
-gem 'ruby-vips'
+gem 'ruby-vips', require: false
 
 # Auth
 gem 'cancancan'
